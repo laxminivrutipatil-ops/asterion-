@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-navy-950: #091529;
+  --color-navy-900: #0F2342;
+  --color-navy-800: #16325C;
+  --color-navy-700: #1E447A;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Leaflet map container integration & z-index layering below drawer/modals */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #e9eef4;
+  z-index: 10;
+}
+
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 400 !important;
+}
+
+.leaflet-pane {
+  z-index: 200 !important;
+}
+
+.leaflet-popup-pane {
+  z-index: 450 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(15, 35, 66, 0.16), 0 4px 10px -2px rgba(15, 35, 66, 0.08);
+  border: 1px solid rgba(15, 35, 66, 0.08);
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #0f172a;
+}
+
+.leaflet-popup-tip {
+  box-shadow: none;
+  border: 1px solid rgba(15, 35, 66, 0.08);
+}
+
+/* Custom citizen pulse ring strictly for live GPS marker on map */
+@keyframes gpsRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.gps-live-ring {
+  animation: gpsRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.rescue-leaflet-icon {
+  background: transparent;
+  border: none;
+}
+
+@keyframes rescue-pop-halo {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.015);
+  }
+}
+
+.animate-pop-halo {
+  animation: rescue-pop-halo 1.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gps-live-ring,
+  .animate-pop-halo {
+    animation: none;
+  }
+}

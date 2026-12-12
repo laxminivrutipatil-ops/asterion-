@@ -1,0 +1,6 @@
+{
+  "name": "Jeevsetu",
+  "description": "Public citizen emergency response portal featuring an interactive crisis map, shelter discovery, hazard reporting, hazard-aware Dijkstra safe routing, and emergency SOS.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
